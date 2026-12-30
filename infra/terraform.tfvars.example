@@ -1,0 +1,16 @@
+project_name = "hookline"
+environment  = "demo"
+aws_region   = "us-east-1"
+
+db_instance_class = "db.t4g.micro"
+redis_node_type   = "cache.t4g.micro"
+mq_instance_type  = "mq.t3.micro"
+
+# Supply sensitive values via TF_VAR_* environment variables or a local gitignored terraform.tfvars:
+# db_password             = "replace-with-strong-password"
+# mq_password             = "replace-with-strong-password"
+# hookline_encryption_key = "replace-with-32-byte-secret-key"
+
+backend_image_tag   = "latest"
+ecs_desired_count   = 1
+skip_final_snapshot = true
