@@ -9,4 +9,6 @@ import java.util.UUID;
 public interface DeliveryAttemptRepository extends JpaRepository<DeliveryAttempt, UUID> {
 
     List<DeliveryAttempt> findByEventIdOrderByAttemptNumberAsc(UUID eventId);
+
+    List<DeliveryAttempt> findByEventIdOrderByCreatedAtAscAttemptNumberAsc(UUID eventId);
 }

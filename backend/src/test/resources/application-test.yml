@@ -1,0 +1,9 @@
+hookline:
+  delivery:
+    max-attempts: 3
+    retry-delays-ms:
+      - 100
+      - 200
+      - 300
+    connect-timeout-ms: 2000
+    read-timeout-ms: 3000

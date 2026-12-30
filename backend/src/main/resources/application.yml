@@ -32,3 +32,12 @@ management:
 hookline:
   security:
     encryption-key: ${HOOKLINE_ENCRYPTION_KEY:dev-only-32-byte-encryption-key!}
+  delivery:
+    max-attempts: ${HOOKLINE_DELIVERY_MAX_ATTEMPTS:3}
+    retry-delays-ms:
+      - 10000
+      - 60000
+      - 300000
+    connect-timeout-ms: ${HOOKLINE_DELIVERY_CONNECT_TIMEOUT_MS:5000}
+    read-timeout-ms: ${HOOKLINE_DELIVERY_READ_TIMEOUT_MS:10000}
+    max-response-body-length: 2048
