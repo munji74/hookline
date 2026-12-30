@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.Cipher;
+import javax.crypto.Mac;
 import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.ByteBuffer;
@@ -40,6 +41,17 @@ public class CryptoService {
 
     public String sha256Hex(String value) {
         return HexFormat.of().formatHex(sha256Bytes(value));
+    }
+
+    public String hmacSha256Hex(String secret, String message) {
+        try {
+            Mac mac = Mac.getInstance("HmacSHA256");
+            mac.init(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256"));
+            byte[] rawHmac = mac.doFinal(message.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(rawHmac);
+        } catch (GeneralSecurityException ex) {
+            throw new IllegalStateException("Failed to compute HMAC-SHA256 signature", ex);
+        }
     }
 
     public String encrypt(String plaintext) {

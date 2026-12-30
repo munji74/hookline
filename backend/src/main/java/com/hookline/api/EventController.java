@@ -1,5 +1,6 @@
 package com.hookline.api;
 
+import com.hookline.api.dto.DeliveryAttemptResponse;
 import com.hookline.api.dto.EventResponse;
 import com.hookline.api.dto.IngestEventRequest;
 import com.hookline.api.error.BadRequestException;
@@ -91,5 +92,25 @@ public class EventController {
     ) {
         Event event = eventIngestionService.getEvent(tenant, id);
         return ResponseEntity.ok(EventResponse.from(event));
+    }
+
+    @GetMapping("/{id}/attempts")
+    public ResponseEntity<List<DeliveryAttemptResponse>> listAttempts(
+            @RequestAttribute(ApiKeyAuthInterceptor.AUTHENTICATED_TENANT_ATTR) Tenant tenant,
+            @PathVariable UUID id
+    ) {
+        List<DeliveryAttemptResponse> attempts = eventIngestionService.listAttempts(tenant, id).stream()
+                .map(DeliveryAttemptResponse::from)
+                .toList();
+        return ResponseEntity.ok(attempts);
+    }
+
+    @PostMapping("/{id}/replay")
+    public ResponseEntity<EventResponse> replayEvent(
+            @RequestAttribute(ApiKeyAuthInterceptor.AUTHENTICATED_TENANT_ATTR) Tenant tenant,
+            @PathVariable UUID id
+    ) {
+        Event replayed = eventIngestionService.replayEvent(tenant, id);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(EventResponse.from(replayed));
     }
 }
