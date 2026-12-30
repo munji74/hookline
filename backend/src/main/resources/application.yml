@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: hookline
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/hookline}
+    username: ${DB_USERNAME:hookline}
+    password: ${DB_PASSWORD:hookline}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:hookline}
+    password: ${RABBITMQ_PASSWORD:hookline}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
