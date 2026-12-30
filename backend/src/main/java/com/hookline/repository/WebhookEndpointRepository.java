@@ -9,4 +9,6 @@ import java.util.UUID;
 public interface WebhookEndpointRepository extends JpaRepository<WebhookEndpoint, UUID> {
 
     List<WebhookEndpoint> findByTenantIdAndActiveTrue(UUID tenantId);
+
+    List<WebhookEndpoint> findByTenantIdOrderByCreatedAtDesc(UUID tenantId);
 }
