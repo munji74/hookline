@@ -2,7 +2,7 @@ spring:
   application:
     name: hookline
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/hookline}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/hookline}
     username: ${DB_USERNAME:hookline}
     password: ${DB_PASSWORD:hookline}
     driver-class-name: org.postgresql.Driver

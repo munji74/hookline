@@ -40,7 +40,7 @@ docker compose up -d
 
 Local service endpoints:
 
-- PostgreSQL 19: `localhost:5432` (`hookline` / `hookline`, db: `hookline`)
+- PostgreSQL 19: `localhost:5433` (`hookline` / `hookline`, db: `hookline`)
 - Redis 8: `localhost:6379`
 - RabbitMQ 4: `localhost:5672` (Management UI: `http://localhost:15672`, `hookline` / `hookline`)
 
